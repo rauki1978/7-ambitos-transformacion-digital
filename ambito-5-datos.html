@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ámbito 05: Datos y Analytics - Transforma datos en insights accionables para una toma de decisiones basada en evidencia. Modern Data Stack, BI y Analytics avanzado.">
+    <title>Ámbito 05: Datos | Transformación Digital</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E📊%3C/text%3E%3C/svg%3E">
+    <link rel="alternate icon" href="favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: linear-gradient(135deg, #0a0a0a 0%, #150a1a 50%, #0a0a0a 100%); color: #ffffff; overflow-x: hidden; }
+        .animated-gradient { background: linear-gradient(-45deg, #0a0a0a, #150a1a, #1a0a15, #0a0a0a); background-size: 400% 400%; animation: gradientShift 15s ease infinite; }
+        @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .glass-strong { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border: 1px solid rgba(255, 255, 255, 0.15); }
+        .gradient-text { background: linear-gradient(135deg, #a855f7 0%, #ff00ff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .box-glow { box-shadow: 0 0 30px rgba(168, 85, 247, 0.3), 0 0 60px rgba(168, 85, 247, 0.1); }
+        .floating-shape { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.3; animation: float 20s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(30px, -30px); } }
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .neon-line { height: 2px; background: linear-gradient(90deg, transparent, #a855f7, #ff00ff, transparent); }
+        .card-hover { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .card-hover:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 60px rgba(168, 85, 247, 0.3); }
+        .watermark { position: absolute; font-size: 25rem; font-weight: 900; opacity: 0.02; z-index: 0; user-select: none; line-height: 1; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #a855f7, #ff00ff); border-radius: 4px; }
+        .data-flow { animation: dataFlow 3s linear infinite; }
+        @keyframes dataFlow { 0% { stroke-dashoffset: 100; } 100% { stroke-dashoffset: 0; } }
+        .bar-chart rect { animation: barGrow 1s ease-out forwards; transform-origin: bottom; }
+        @keyframes barGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+        .pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+        @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.2); } }
+
+        /* Navigation Styles */
+        .dropdown-menu {
+            display: none;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.2s ease;
+        }
+        .dropdown:hover .dropdown-menu,
+        .dropdown:focus-within .dropdown-menu {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .dropdown:hover #dropdown-btn svg,
+        .dropdown:focus-within #dropdown-btn svg {
+            transform: rotate(180deg);
+        }
+
+        /* Hamburger animation */
+        .hamburger {
+            cursor: pointer;
+        }
+        .hamburger-line {
+            transition: all 0.3s ease;
+        }
+        .hamburger.active .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        .hamburger.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* Mobile menu overlay */
+        .mobile-menu-overlay {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Mobile menu panel */
+        .mobile-menu-panel {
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mobile-menu-overlay.active .mobile-menu-panel {
+            transform: translateX(0);
+        }
+
+        /* Mobile menu items stagger animation */
+        .mobile-menu-item {
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.3s ease;
+        }
+        .mobile-menu-overlay.active .mobile-menu-item {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .mobile-menu-overlay.active .mobile-menu-item:nth-child(1) { transition-delay: 0.05s; }
+        .mobile-menu-overlay.active .mobile-menu-item:nth-child(2) { transition-delay: 0.1s; }
+        .mobile-menu-overlay.active .mobile-menu-item:nth-child(3) { transition-delay: 0.15s; }
+        .mobile-menu-overlay.active .mobile-menu-item:nth-child(4) { transition-delay: 0.2s; }
+        .mobile-menu-overlay.active .mobile-menu-item:nth-child(5) { transition-delay: 0.25s; }
+        .mobile-menu-overlay.active .mobile-menu-item:nth-child(6) { transition-delay: 0.3s; }
+        .mobile-menu-overlay.active .mobile-menu-item:nth-child(7) { transition-delay: 0.35s; }
+        .mobile-menu-overlay.active .mobile-menu-item:nth-child(8) { transition-delay: 0.4s; }
+        .mobile-menu-overlay.active .mobile-menu-item:nth-child(9) { transition-delay: 0.45s; }
+        .mobile-menu-overlay.active .mobile-menu-item:nth-child(10) { transition-delay: 0.5s; }
+
+        /* Ámbito colors */
+        .ambito-color-1 { color: #00d4ff; }
+        .ambito-color-2 { color: #ff00ff; }
+        .ambito-color-3 { color: #00ff88; }
+        .ambito-color-4 { color: #0096ff; }
+        .ambito-color-5 { color: #a855f7; }
+        .ambito-color-6 { color: #f87171; }
+        .ambito-color-7 { color: #fbbf24; }
+
+        .ambito-hover-1:hover { background: rgba(0, 212, 255, 0.1); border-color: rgba(0, 212, 255, 0.3); }
+        .ambito-hover-2:hover { background: rgba(255, 0, 255, 0.1); border-color: rgba(255, 0, 255, 0.3); }
+        .ambito-hover-3:hover { background: rgba(0, 255, 136, 0.1); border-color: rgba(0, 255, 136, 0.3); }
+        .ambito-hover-4:hover { background: rgba(0, 150, 255, 0.1); border-color: rgba(0, 150, 255, 0.3); }
+        .ambito-hover-5:hover { background: rgba(168, 85, 247, 0.1); border-color: rgba(168, 85, 247, 0.3); }
+        .ambito-hover-6:hover { background: rgba(248, 113, 113, 0.1); border-color: rgba(248, 113, 113, 0.3); }
+        .ambito-hover-7:hover { background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.3); }
+
+        /* Back to top button */
+        .back-to-top {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Body scroll lock */
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        /* Focus styles for accessibility */
+        .focus-ring:focus {
+            outline: 2px solid #00d4ff;
+            outline-offset: 2px;
+        }
+        .focus-ring:focus:not(:focus-visible) {
+            outline: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass" role="navigation" aria-label="Navegación principal">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="index.html" class="flex-shrink-0 focus-ring rounded-lg" aria-label="Inicio - 7 Ámbitos">
+                    <img src="logo.png" alt="7 Ámbitos" class="h-10 md:h-12 w-auto">
+                </a>
+
+                <!-- Desktop Navigation (lg+) -->
+                <div class="hidden lg:flex items-center gap-1">
+                    <a href="index.html" class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-cyan-400 transition-colors rounded-lg focus-ring">
+                        Inicio
+                    </a>
+
+                    <!-- Dropdown Ámbitos -->
+                    <div class="dropdown relative">
+                        <button class="flex items-center gap-1 px-4 py-2 text-sm font-medium text-gray-300 hover:text-cyan-400 transition-colors rounded-lg focus-ring"
+                                aria-expanded="false"
+                                aria-haspopup="true"
+                                id="dropdown-btn">
+                            Ámbitos
+                            <svg class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+
+                        <!-- Dropdown Menu -->
+                        <div class="dropdown-menu absolute top-full left-0 mt-2 w-80 glass-strong rounded-2xl p-4 shadow-2xl" role="menu">
+                            <div class="grid grid-cols-1 gap-1">
+                                <a href="ambito-1-estrategia.html" class="flex items-center gap-3 p-3 rounded-xl border border-transparent transition-all ambito-hover-1 focus-ring" role="menuitem">
+                                    <span class="text-lg font-bold ambito-color-1">01</span>
+                                    <span class="text-gray-300 hover:text-white">Estrategia y Liderazgo</span>
+                                </a>
+                                <a href="ambito-2-cultura.html" class="flex items-center gap-3 p-3 rounded-xl border border-transparent transition-all ambito-hover-2 focus-ring" role="menuitem">
+                                    <span class="text-lg font-bold ambito-color-2">02</span>
+                                    <span class="text-gray-300 hover:text-white">Cultura y Personas</span>
+                                </a>
+                                <a href="ambito-3-procesos.html" class="flex items-center gap-3 p-3 rounded-xl border border-transparent transition-all ambito-hover-3 focus-ring" role="menuitem">
+                                    <span class="text-lg font-bold ambito-color-3">03</span>
+                                    <span class="text-gray-300 hover:text-white">Procesos y Operaciones</span>
+                                </a>
+                                <a href="ambito-4-tecnologia.html" class="flex items-center gap-3 p-3 rounded-xl border border-transparent transition-all ambito-hover-4 focus-ring" role="menuitem">
+                                    <span class="text-lg font-bold ambito-color-4">04</span>
+                                    <span class="text-gray-300 hover:text-white">Tecnología e Infraestructura</span>
+                                </a>
+                                <a href="ambito-5-datos.html" class="flex items-center gap-3 p-3 rounded-xl border border-transparent transition-all ambito-hover-5 focus-ring" role="menuitem">
+                                    <span class="text-lg font-bold ambito-color-5">05</span>
+                                    <span class="text-gray-300 hover:text-white">Datos y Analytics</span>
+                                </a>
+                                <a href="ambito-6-cliente.html" class="flex items-center gap-3 p-3 rounded-xl border border-transparent transition-all ambito-hover-6 focus-ring" role="menuitem">
+                                    <span class="text-lg font-bold ambito-color-6">06</span>
+                                    <span class="text-gray-300 hover:text-white">Experiencia de Cliente</span>
+                                </a>
+                                <a href="ambito-7-innovacion.html" class="flex items-center gap-3 p-3 rounded-xl border border-transparent transition-all ambito-hover-7 focus-ring" role="menuitem">
+                                    <span class="text-lg font-bold ambito-color-7">07</span>
+                                    <span class="text-gray-300 hover:text-white">Innovación y Ecosistema</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#roadmap" class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-cyan-400 transition-colors rounded-lg focus-ring">
+                        Roadmap
+                    </a>
+
+                    <a href="contacto.html" class="ml-2 px-6 py-2 text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full hover:shadow-lg hover:shadow-cyan-500/25 transition-all focus-ring">
+                        Contacto
+                    </a>
+                </div>
+
+                <!-- Tablet Navigation (md-lg) -->
+                <div class="hidden md:flex lg:hidden items-center gap-2">
+                    <a href="index.html" class="px-3 py-2 text-sm font-medium text-gray-300 hover:text-cyan-400 transition-colors rounded-lg focus-ring">
+                        Inicio
+                    </a>
+
+                    <!-- Dropdown Ámbitos Tablet -->
+                    <div class="dropdown relative">
+                        <button class="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-300 hover:text-cyan-400 transition-colors rounded-lg focus-ring">
+                            Ámbitos
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="dropdown-menu absolute top-full right-0 mt-2 w-72 glass-strong rounded-2xl p-3 shadow-2xl">
+                            <div class="grid grid-cols-1 gap-1">
+                                <a href="ambito-1-estrategia.html" class="flex items-center gap-2 p-2 rounded-lg text-sm ambito-hover-1"><span class="font-bold ambito-color-1">01</span><span class="text-gray-300">Estrategia</span></a>
+                                <a href="ambito-2-cultura.html" class="flex items-center gap-2 p-2 rounded-lg text-sm ambito-hover-2"><span class="font-bold ambito-color-2">02</span><span class="text-gray-300">Cultura</span></a>
+                                <a href="ambito-3-procesos.html" class="flex items-center gap-2 p-2 rounded-lg text-sm ambito-hover-3"><span class="font-bold ambito-color-3">03</span><span class="text-gray-300">Procesos</span></a>
+                                <a href="ambito-4-tecnologia.html" class="flex items-center gap-2 p-2 rounded-lg text-sm ambito-hover-4"><span class="font-bold ambito-color-4">04</span><span class="text-gray-300">Tecnología</span></a>
+                                <a href="ambito-5-datos.html" class="flex items-center gap-2 p-2 rounded-lg text-sm ambito-hover-5"><span class="font-bold ambito-color-5">05</span><span class="text-gray-300">Datos</span></a>
+                                <a href="ambito-6-cliente.html" class="flex items-center gap-2 p-2 rounded-lg text-sm ambito-hover-6"><span class="font-bold ambito-color-6">06</span><span class="text-gray-300">Cliente</span></a>
+                                <a href="ambito-7-innovacion.html" class="flex items-center gap-2 p-2 rounded-lg text-sm ambito-hover-7"><span class="font-bold ambito-color-7">07</span><span class="text-gray-300">Innovación</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hamburger Button (mobile & tablet) -->
+                <button class="hamburger md:hidden lg:hidden flex flex-col justify-center items-center w-10 h-10 rounded-lg focus-ring"
+                        aria-label="Abrir menú de navegación"
+                        aria-expanded="false"
+                        aria-controls="mobile-menu"
+                        id="hamburger-btn">
+                    <span class="hamburger-line w-6 h-0.5 bg-white mb-1.5 rounded-full"></span>
+                    <span class="hamburger-line w-6 h-0.5 bg-white mb-1.5 rounded-full"></span>
+                    <span class="hamburger-line w-6 h-0.5 bg-white rounded-full"></span>
+                </button>
+
+                <!-- Hamburger for tablet (shows only on md) -->
+                <button class="hamburger hidden md:flex lg:hidden flex-col justify-center items-center w-10 h-10 rounded-lg focus-ring"
+                        aria-label="Abrir menú completo"
+                        aria-expanded="false"
+                        id="hamburger-btn-tablet">
+                    <span class="hamburger-line w-6 h-0.5 bg-white mb-1.5 rounded-full"></span>
+                    <span class="hamburger-line w-6 h-0.5 bg-white mb-1.5 rounded-full"></span>
+                    <span class="hamburger-line w-6 h-0.5 bg-white rounded-full"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== MOBILE MENU OVERLAY ==================== -->
+    <div class="mobile-menu-overlay fixed inset-0 z-[60]" id="mobile-menu" aria-hidden="true">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="mobile-menu-backdrop"></div>
+
+        <!-- Menu Panel -->
+        <div class="mobile-menu-panel absolute right-0 top-0 h-full w-full max-w-sm bg-gradient-to-b from-[#0a0a1a] to-[#0c1929] border-l border-white/10 overflow-y-auto">
+            <!-- Close Button -->
+            <div class="flex justify-end p-4">
+                <button class="w-10 h-10 flex items-center justify-center rounded-full glass hover:bg-white/10 transition-colors focus-ring"
+                        aria-label="Cerrar menú"
+                        id="close-menu-btn">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Menu Content -->
+            <div class="px-6 pb-8">
+                <!-- Main Link -->
+                <a href="index.html" class="mobile-menu-item flex items-center gap-3 p-4 text-lg font-medium text-cyan-400 rounded-xl hover:bg-white/5 transition-colors focus-ring">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    Inicio
+                </a>
+
+                <!-- Divider -->
+                <div class="mobile-menu-item my-4 border-t border-white/10"></div>
+
+                <!-- Section Title -->
+                <p class="mobile-menu-item px-4 mb-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Los 7 Ámbitos</p>
+
+                <!-- Ámbitos Links -->
+                <div class="space-y-1">
+                    <a href="ambito-1-estrategia.html" class="mobile-menu-item flex items-center gap-4 p-4 rounded-xl border border-transparent transition-all ambito-hover-1 focus-ring min-h-[56px]">
+                        <span class="text-xl font-bold ambito-color-1 w-8">01</span>
+                        <span class="text-gray-300">Estrategia y Liderazgo</span>
+                    </a>
+                    <a href="ambito-2-cultura.html" class="mobile-menu-item flex items-center gap-4 p-4 rounded-xl border border-transparent transition-all ambito-hover-2 focus-ring min-h-[56px]">
+                        <span class="text-xl font-bold ambito-color-2 w-8">02</span>
+                        <span class="text-gray-300">Cultura y Personas</span>
+                    </a>
+                    <a href="ambito-3-procesos.html" class="mobile-menu-item flex items-center gap-4 p-4 rounded-xl border border-transparent transition-all ambito-hover-3 focus-ring min-h-[56px]">
+                        <span class="text-xl font-bold ambito-color-3 w-8">03</span>
+                        <span class="text-gray-300">Procesos y Operaciones</span>
+                    </a>
+                    <a href="ambito-4-tecnologia.html" class="mobile-menu-item flex items-center gap-4 p-4 rounded-xl border border-transparent transition-all ambito-hover-4 focus-ring min-h-[56px]">
+                        <span class="text-xl font-bold ambito-color-4 w-8">04</span>
+                        <span class="text-gray-300">Tecnología e Infraestructura</span>
+                    </a>
+                    <a href="ambito-5-datos.html" class="mobile-menu-item flex items-center gap-4 p-4 rounded-xl border border-transparent transition-all ambito-hover-5 focus-ring min-h-[56px]">
+                        <span class="text-xl font-bold ambito-color-5 w-8">05</span>
+                        <span class="text-gray-300">Datos y Analytics</span>
+                    </a>
+                    <a href="ambito-6-cliente.html" class="mobile-menu-item flex items-center gap-4 p-4 rounded-xl border border-transparent transition-all ambito-hover-6 focus-ring min-h-[56px]">
+                        <span class="text-xl font-bold ambito-color-6 w-8">06</span>
+                        <span class="text-gray-300">Experiencia de Cliente</span>
+                    </a>
+                    <a href="ambito-7-innovacion.html" class="mobile-menu-item flex items-center gap-4 p-4 rounded-xl border border-transparent transition-all ambito-hover-7 focus-ring min-h-[56px]">
+                        <span class="text-xl font-bold ambito-color-7 w-8">07</span>
+                        <span class="text-gray-300">Innovación y Ecosistema</span>
+                    </a>
+                </div>
+
+                <!-- Divider -->
+                <div class="mobile-menu-item my-6 border-t border-white/10"></div>
+
+                <!-- Contact Button -->
+                <a href="contacto.html" class="mobile-menu-item block w-full py-4 text-center text-lg font-semibold text-white bg-gradient-to-r from-cyan-500 to-purple-600 rounded-xl hover:shadow-lg hover:shadow-cyan-500/25 transition-all focus-ring">
+                    Contacto
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== BACK TO TOP BUTTON ==================== -->
+    <button class="back-to-top fixed bottom-6 right-6 z-50 w-12 h-12 flex items-center justify-center glass rounded-full hover:bg-white/10 transition-all focus-ring group"
+            aria-label="Volver arriba"
+            id="back-to-top">
+        <svg class="w-5 h-5 text-cyan-400 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+        </svg>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden animated-gradient pt-20">
+        <div class="floating-shape w-[500px] h-[500px] bg-gradient-to-r from-purple-500 to-pink-500 top-10 left-10"></div>
+        <div class="floating-shape w-[400px] h-[400px] bg-gradient-to-r from-violet-500 to-purple-500 bottom-20 right-10" style="animation-delay: -7s;"></div>
+
+        <span class="watermark gradient-text top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">05</span>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <div class="mb-6">
+                <span class="inline-block px-4 py-2 rounded-full glass text-purple-400 text-sm font-semibold mb-4">ÁMBITO 05</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-6 gradient-text leading-tight">
+                Datos
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                Los datos son el nuevo petróleo. Capturarlos, procesarlos y convertirlos en insights accionables marca la diferencia competitiva en la era digital.
+            </p>
+            <div class="flex justify-center gap-8 text-center flex-wrap">
+                <div class="glass rounded-xl p-6">
+                    <p class="text-4xl font-black text-purple-400">2.5 QB</p>
+                    <p class="text-gray-400 text-sm">de datos generados cada día a nivel mundial</p>
+                </div>
+                <div class="glass rounded-xl p-6">
+                    <p class="text-4xl font-black text-pink-400">73%</p>
+                    <p class="text-gray-400 text-sm">de datos empresariales nunca se analizan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="py-24 px-4 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <h2 class="text-4xl md:text-5xl font-black mb-6 gradient-text">De datos a decisiones</h2>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                        Tener datos no es suficiente. El valor está en transformarlos en <strong class="text-purple-400">información accionable</strong> que mejore la toma de decisiones en todos los niveles.
+                    </p>
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        Las organizaciones data-driven toman mejores decisiones, más rápido, y pueden anticiparse a cambios del mercado y necesidades del cliente.
+                    </p>
+                </div>
+                <div class="reveal glass-strong rounded-3xl p-8 box-glow">
+                    <svg class="w-full h-64" viewBox="0 0 300 200" fill="none">
+                        <!-- Database -->
+                        <ellipse cx="60" cy="50" rx="40" ry="15" stroke="#a855f7" stroke-width="2" fill="rgba(168,85,247,0.1)"/>
+                        <path d="M20 50 L20 100 Q20 115 60 115 Q100 115 100 100 L100 50" stroke="#a855f7" stroke-width="2" fill="none"/>
+                        <ellipse cx="60" cy="100" rx="40" ry="15" stroke="#a855f7" stroke-width="2" opacity="0.5"/>
+
+                        <!-- Arrow flow -->
+                        <path class="data-flow" d="M110 80 L150 80" stroke="#ff00ff" stroke-width="2" stroke-dasharray="5 5"/>
+
+                        <!-- Processing -->
+                        <rect x="160" y="60" width="40" height="40" rx="8" stroke="#ff00ff" stroke-width="2" fill="rgba(255,0,255,0.1)"/>
+                        <circle cx="180" cy="80" r="10" stroke="#ff00ff" stroke-width="2" fill="none"/>
+
+                        <!-- Arrow flow -->
+                        <path class="data-flow" d="M210 80 L240 80" stroke="#ff00ff" stroke-width="2" stroke-dasharray="5 5" style="animation-delay: 0.5s;"/>
+
+                        <!-- Chart output -->
+                        <rect x="250" y="55" width="10" height="35" fill="#a855f7" opacity="0.7"/>
+                        <rect x="265" y="45" width="10" height="45" fill="#ff00ff" opacity="0.8"/>
+                        <rect x="280" y="35" width="10" height="55" fill="#a855f7"/>
+
+                        <!-- Labels -->
+                        <text x="60" y="140" fill="#a855f7" font-size="10" text-anchor="middle">RAW DATA</text>
+                        <text x="180" y="130" fill="#ff00ff" font-size="10" text-anchor="middle">PROCESS</text>
+                        <text x="275" y="130" fill="#a855f7" font-size="10" text-anchor="middle">INSIGHTS</text>
+                    </svg>
+                    <p class="text-center text-gray-400 mt-4">El pipeline de datos: Captura → Proceso → Valor</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="neon-line mx-auto max-w-4xl"></div>
+
+    <!-- Data Maturity -->
+    <section class="py-24 px-4 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 gradient-text">Niveles de Madurez de Datos</h2>
+                <p class="text-xl text-gray-400">¿En qué nivel está tu organización?</p>
+            </div>
+
+            <div class="grid md:grid-cols-5 gap-4 reveal">
+                <div class="glass rounded-xl p-6 text-center border-t-4 border-gray-600">
+                    <span class="text-3xl mb-4 block">📊</span>
+                    <h4 class="font-bold text-gray-400 mb-2">Nivel 1</h4>
+                    <p class="text-white font-semibold mb-2">Reactivo</p>
+                    <p class="text-gray-500 text-xs">Informes manuales. Datos en silos. Decisiones por intuición.</p>
+                </div>
+                <div class="glass rounded-xl p-6 text-center border-t-4 border-yellow-500">
+                    <span class="text-3xl mb-4 block">📈</span>
+                    <h4 class="font-bold text-yellow-400 mb-2">Nivel 2</h4>
+                    <p class="text-white font-semibold mb-2">Descriptivo</p>
+                    <p class="text-gray-500 text-xs">BI básico. Dashboards. "¿Qué pasó?"</p>
+                </div>
+                <div class="glass rounded-xl p-6 text-center border-t-4 border-orange-500">
+                    <span class="text-3xl mb-4 block">🔍</span>
+                    <h4 class="font-bold text-orange-400 mb-2">Nivel 3</h4>
+                    <p class="text-white font-semibold mb-2">Diagnóstico</p>
+                    <p class="text-gray-500 text-xs">Análisis de causas. "¿Por qué pasó?"</p>
+                </div>
+                <div class="glass rounded-xl p-6 text-center border-t-4 border-purple-500">
+                    <span class="text-3xl mb-4 block">🔮</span>
+                    <h4 class="font-bold text-purple-400 mb-2">Nivel 4</h4>
+                    <p class="text-white font-semibold mb-2">Predictivo</p>
+                    <p class="text-gray-500 text-xs">ML y estadística. "¿Qué pasará?"</p>
+                </div>
+                <div class="glass-strong rounded-xl p-6 text-center border-t-4 border-pink-500 box-glow">
+                    <span class="text-3xl mb-4 block">🚀</span>
+                    <h4 class="font-bold text-pink-400 mb-2">Nivel 5</h4>
+                    <p class="text-white font-semibold mb-2">Prescriptivo</p>
+                    <p class="text-gray-500 text-xs">IA y automatización. "¿Qué debo hacer?"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="neon-line mx-auto max-w-4xl"></div>
+
+    <!-- Data Strategy Components -->
+    <section class="py-24 px-4 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 gradient-text">Componentes de una Estrategia de Datos</h2>
+                <p class="text-xl text-gray-400">Los pilares para convertirse en data-driven</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-hover glass rounded-2xl p-8 reveal">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-purple-500 to-purple-600 flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-purple-400 mb-3">Gobierno de Datos</h3>
+                    <p class="text-gray-400 mb-4">Políticas, roles y procesos para asegurar la calidad, seguridad y cumplimiento de los datos.</p>
+                    <ul class="text-gray-500 text-sm space-y-1">
+                        <li>• Data Owner y Data Steward</li>
+                        <li>• Catálogo de datos</li>
+                        <li>• Políticas de acceso</li>
+                    </ul>
+                </div>
+
+                <div class="card-hover glass rounded-2xl p-8 reveal" style="animation-delay: 0.1s;">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-pink-500 to-pink-600 flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-pink-400 mb-3">Arquitectura de Datos</h3>
+                    <p class="text-gray-400 mb-4">Diseño del ecosistema técnico para almacenar, procesar y servir datos de forma eficiente.</p>
+                    <ul class="text-gray-500 text-sm space-y-1">
+                        <li>• Data Lake / Data Warehouse</li>
+                        <li>• ETL / ELT pipelines</li>
+                        <li>• Data Mesh / Data Fabric</li>
+                    </ul>
+                </div>
+
+                <div class="card-hover glass rounded-2xl p-8 reveal" style="animation-delay: 0.2s;">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-violet-500 to-violet-600 flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-violet-400 mb-3">Calidad de Datos</h3>
+                    <p class="text-gray-400 mb-4">Asegurar que los datos sean precisos, completos, consistentes y actuales.</p>
+                    <ul class="text-gray-500 text-sm space-y-1">
+                        <li>• Validación y limpieza</li>
+                        <li>• Deduplicación</li>
+                        <li>• Monitorización continua</li>
+                    </ul>
+                </div>
+
+                <div class="card-hover glass rounded-2xl p-8 reveal" style="animation-delay: 0.3s;">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-fuchsia-600 flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-fuchsia-400 mb-3">Analytics & BI</h3>
+                    <p class="text-gray-400 mb-4">Herramientas y capacidades para analizar datos y generar insights de valor.</p>
+                    <ul class="text-gray-500 text-sm space-y-1">
+                        <li>• Dashboards y reportes</li>
+                        <li>• Self-service analytics</li>
+                        <li>• Visualización de datos</li>
+                    </ul>
+                </div>
+
+                <div class="card-hover glass rounded-2xl p-8 reveal" style="animation-delay: 0.4s;">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-rose-500 to-rose-600 flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-rose-400 mb-3">Advanced Analytics</h3>
+                    <p class="text-gray-400 mb-4">Machine Learning, IA y modelos predictivos para extraer valor avanzado.</p>
+                    <ul class="text-gray-500 text-sm space-y-1">
+                        <li>• Modelos predictivos</li>
+                        <li>• NLP y Computer Vision</li>
+                        <li>• MLOps</li>
+                    </ul>
+                </div>
+
+                <div class="card-hover glass rounded-2xl p-8 reveal" style="animation-delay: 0.5s;">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-indigo-500 to-indigo-600 flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-indigo-400 mb-3">Data Literacy</h3>
+                    <p class="text-gray-400 mb-4">Capacitar a toda la organización para entender y usar datos en su trabajo diario.</p>
+                    <ul class="text-gray-500 text-sm space-y-1">
+                        <li>• Formación por roles</li>
+                        <li>• Cultura data-driven</li>
+                        <li>• Champions de datos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="neon-line mx-auto max-w-4xl"></div>
+
+    <!-- Modern Data Stack -->
+    <section class="py-24 px-4 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 gradient-text">El Modern Data Stack</h2>
+                <p class="text-xl text-gray-400">Las herramientas que usan las empresas líderes</p>
+            </div>
+
+            <div class="space-y-6 reveal">
+                <div class="glass rounded-2xl p-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="px-4 py-2 rounded-lg bg-purple-500/20 text-purple-400 font-semibold text-sm">INGESTA</span>
+                        <p class="text-gray-400">Capturar datos de múltiples fuentes</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-sm">Fivetran</span>
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-sm">Airbyte</span>
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-sm">Stitch</span>
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-sm">Debezium</span>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="px-4 py-2 rounded-lg bg-pink-500/20 text-pink-400 font-semibold text-sm">STORAGE</span>
+                        <p class="text-gray-400">Almacenar datos de forma escalable</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-sm">Snowflake</span>
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-sm">BigQuery</span>
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-sm">Databricks</span>
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-sm">Redshift</span>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="px-4 py-2 rounded-lg bg-violet-500/20 text-violet-400 font-semibold text-sm">TRANSFORMACIÓN</span>
+                        <p class="text-gray-400">Limpiar y modelar datos</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-sm">dbt</span>
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-sm">Apache Spark</span>
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-sm">Dataform</span>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="px-4 py-2 rounded-lg bg-fuchsia-500/20 text-fuchsia-400 font-semibold text-sm">VISUALIZACIÓN</span>
+                        <p class="text-gray-400">Crear dashboards e informes</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-sm">Tableau</span>
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-sm">Power BI</span>
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-sm">Looker</span>
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-sm">Metabase</span>
+                    </div>
+                </div>
+
+                <div class="glass-strong rounded-2xl p-6 box-glow">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="px-4 py-2 rounded-lg bg-rose-500/20 text-rose-400 font-semibold text-sm">ORQUESTACIÓN</span>
+                        <p class="text-gray-400">Coordinar y automatizar pipelines</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-sm">Apache Airflow</span>
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-sm">Dagster</span>
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-sm">Prefect</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="neon-line mx-auto max-w-4xl"></div>
+
+    <!-- Use Cases -->
+    <section class="py-24 px-4 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 gradient-text">Casos de Uso de Alto Impacto</h2>
+                <p class="text-xl text-gray-400">Cómo los datos transforman el negocio</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass rounded-2xl p-8 reveal">
+                    <h3 class="text-xl font-bold text-purple-400 mb-4">📊 Customer 360</h3>
+                    <p class="text-gray-400 mb-4">Visión unificada del cliente integrando datos de todos los touchpoints para personalizar la experiencia.</p>
+                    <div class="glass rounded-lg p-4">
+                        <p class="text-green-400 font-semibold">+25% conversión</p>
+                        <p class="text-gray-500 text-sm">en campañas personalizadas</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-8 reveal" style="animation-delay: 0.1s;">
+                    <h3 class="text-xl font-bold text-pink-400 mb-4">🔮 Predicción de Demanda</h3>
+                    <p class="text-gray-400 mb-4">Anticipar la demanda de productos para optimizar inventario, producción y logística.</p>
+                    <div class="glass rounded-lg p-4">
+                        <p class="text-green-400 font-semibold">-30% stock</p>
+                        <p class="text-gray-500 text-sm">reducción de inventario obsoleto</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-8 reveal" style="animation-delay: 0.2s;">
+                    <h3 class="text-xl font-bold text-violet-400 mb-4">🛡️ Detección de Fraude</h3>
+                    <p class="text-gray-400 mb-4">Identificar transacciones sospechosas en tiempo real usando patrones y anomalías.</p>
+                    <div class="glass rounded-lg p-4">
+                        <p class="text-green-400 font-semibold">95% precisión</p>
+                        <p class="text-gray-500 text-sm">en detección de fraude</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-8 reveal" style="animation-delay: 0.3s;">
+                    <h3 class="text-xl font-bold text-fuchsia-400 mb-4">⚙️ Mantenimiento Predictivo</h3>
+                    <p class="text-gray-400 mb-4">Predecir fallos en equipos antes de que ocurran usando datos de sensores IoT.</p>
+                    <div class="glass rounded-lg p-4">
+                        <p class="text-green-400 font-semibold">-40% downtime</p>
+                        <p class="text-gray-500 text-sm">tiempo de inactividad no planificado</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="neon-line mx-auto max-w-4xl"></div>
+
+    <!-- Data Privacy -->
+    <section class="py-24 px-4 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <h2 class="text-4xl md:text-5xl font-black mb-6 gradient-text">Privacidad y Cumplimiento</h2>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                        Con grandes datos viene gran responsabilidad. Las regulaciones como <strong class="text-purple-400">GDPR</strong> y <strong class="text-pink-400">LOPDGDD</strong> obligan a gestionar los datos de forma ética y segura.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <span class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 flex-shrink-0">🔒</span>
+                            <div>
+                                <h4 class="font-semibold text-white">Consentimiento explícito</h4>
+                                <p class="text-gray-500 text-sm">Los usuarios deben autorizar el uso de sus datos</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <span class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 flex-shrink-0">📋</span>
+                            <div>
+                                <h4 class="font-semibold text-white">Derecho al olvido</h4>
+                                <p class="text-gray-500 text-sm">Capacidad de eliminar datos a petición del usuario</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <span class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 flex-shrink-0">🛡️</span>
+                            <div>
+                                <h4 class="font-semibold text-white">Data minimization</h4>
+                                <p class="text-gray-500 text-sm">Recoger solo los datos estrictamente necesarios</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal glass-strong rounded-2xl p-8 box-glow">
+                    <h4 class="text-xl font-bold text-purple-400 mb-6">Multas GDPR</h4>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Meta (2023)</span>
+                            <span class="text-red-400 font-bold">€1.2B</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Amazon (2021)</span>
+                            <span class="text-red-400 font-bold">€746M</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">WhatsApp (2021)</span>
+                            <span class="text-red-400 font-bold">€225M</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Google (2022)</span>
+                            <span class="text-red-400 font-bold">€90M</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-500 text-sm mt-6">El cumplimiento no es opcional. El coste de no cumplir puede ser catastrófico.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <section class="py-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex justify-between items-center">
+                <a href="ambito-4-tecnologia.html" class="glass rounded-xl px-6 py-4 hover:bg-white/10 transition-colors flex items-center gap-3">
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    <div>
+                        <p class="text-gray-500 text-sm">Anterior</p>
+                        <p class="text-gray-300 font-semibold">04 Tecnología e Infraestructura</p>
+                    </div>
+                </a>
+                <a href="ambito-6-cliente.html" class="glass rounded-xl px-6 py-4 hover:bg-white/10 transition-colors flex items-center gap-3">
+                    <div class="text-right">
+                        <p class="text-gray-500 text-sm">Siguiente</p>
+                        <p class="text-gray-300 font-semibold">06 Experiencia de Cliente</p>
+                    </div>
+                    <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">Los 7 Ámbitos de la Transformación Digital</p>
+                <div class="flex gap-6 text-sm">
+                    <a href="#" class="text-gray-500 hover:text-purple-400 transition-colors">Aviso Legal</a>
+                    <a href="#" class="text-gray-500 hover:text-purple-400 transition-colors">Política de Privacidad</a>
+                    <a href="#" class="text-gray-500 hover:text-purple-400 transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== NAVIGATION JS ====================
+
+        // Elements
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const hamburgerBtnTablet = document.getElementById('hamburger-btn-tablet');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const backToTopBtn = document.getElementById('back-to-top');
+        const dropdownBtn = document.getElementById('dropdown-btn');
+
+        // Focus trap elements
+        let focusableElements = [];
+        let firstFocusable = null;
+        let lastFocusable = null;
+
+        // Open mobile menu
+        function openMobileMenu() {
+            mobileMenu.classList.add('active');
+            mobileMenu.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('menu-open');
+
+            // Update hamburger buttons
+            if (hamburgerBtn) hamburgerBtn.classList.add('active');
+            if (hamburgerBtnTablet) hamburgerBtnTablet.classList.add('active');
+
+            // Update aria-expanded
+            if (hamburgerBtn) hamburgerBtn.setAttribute('aria-expanded', 'true');
+            if (hamburgerBtnTablet) hamburgerBtnTablet.setAttribute('aria-expanded', 'true');
+
+            // Setup focus trap
+            setupFocusTrap();
+
+            // Focus close button
+            setTimeout(() => closeMenuBtn.focus(), 100);
+        }
+
+        // Close mobile menu
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+            mobileMenu.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('menu-open');
+
+            // Update hamburger buttons
+            if (hamburgerBtn) hamburgerBtn.classList.remove('active');
+            if (hamburgerBtnTablet) hamburgerBtnTablet.classList.remove('active');
+
+            // Update aria-expanded
+            if (hamburgerBtn) hamburgerBtn.setAttribute('aria-expanded', 'false');
+            if (hamburgerBtnTablet) hamburgerBtnTablet.setAttribute('aria-expanded', 'false');
+
+            // Return focus to hamburger
+            const activeHamburger = window.innerWidth < 768 ? hamburgerBtn : hamburgerBtnTablet;
+            if (activeHamburger) activeHamburger.focus();
+        }
+
+        // Setup focus trap
+        function setupFocusTrap() {
+            focusableElements = mobileMenu.querySelectorAll(
+                'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+            );
+            firstFocusable = focusableElements[0];
+            lastFocusable = focusableElements[focusableElements.length - 1];
+        }
+
+        // Handle focus trap
+        function handleFocusTrap(e) {
+            if (!mobileMenu.classList.contains('active')) return;
+
+            if (e.key === 'Tab') {
+                if (e.shiftKey) {
+                    if (document.activeElement === firstFocusable) {
+                        e.preventDefault();
+                        lastFocusable.focus();
+                    }
+                } else {
+                    if (document.activeElement === lastFocusable) {
+                        e.preventDefault();
+                        firstFocusable.focus();
+                    }
+                }
+            }
+        }
+
+        // Event listeners for hamburger buttons
+        if (hamburgerBtn) {
+            hamburgerBtn.addEventListener('click', openMobileMenu);
+        }
+        if (hamburgerBtnTablet) {
+            hamburgerBtnTablet.addEventListener('click', openMobileMenu);
+        }
+
+        // Close button
+        if (closeMenuBtn) {
+            closeMenuBtn.addEventListener('click', closeMobileMenu);
+        }
+
+        // Close on backdrop click
+        if (mobileMenuBackdrop) {
+            mobileMenuBackdrop.addEventListener('click', closeMobileMenu);
+        }
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                closeMobileMenu();
+            }
+            handleFocusTrap(e);
+        });
+
+        // Close menu when clicking a link inside
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                closeMobileMenu();
+            });
+        });
+
+        // Back to top button visibility
+        function handleBackToTop() {
+            if (window.scrollY > 400) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        }
+
+        window.addEventListener('scroll', handleBackToTop);
+        handleBackToTop(); // Initial check
+
+        // Back to top click handler
+        if (backToTopBtn) {
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // Dropdown keyboard accessibility
+        if (dropdownBtn) {
+            const dropdown = dropdownBtn.closest('.dropdown');
+            const dropdownMenu = dropdown.querySelector('.dropdown-menu');
+
+            dropdownBtn.addEventListener('click', () => {
+                const isExpanded = dropdown.classList.toggle('active');
+                dropdownBtn.setAttribute('aria-expanded', isExpanded);
+            });
+
+            // Close dropdown on click outside
+            document.addEventListener('click', (e) => {
+                if (!dropdown.contains(e.target)) {
+                    dropdown.classList.remove('active');
+                    dropdownBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Close dropdown on Escape
+            dropdown.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    dropdown.classList.remove('active');
+                    dropdownBtn.setAttribute('aria-expanded', 'false');
+                    dropdownBtn.focus();
+                }
+            });
+        }
+
+        // Mark current page in navigation
+        function markCurrentPage() {
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll('nav a, .mobile-menu-panel a');
+
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href && (currentPath.endsWith(href) || (currentPath === '/' && href === 'index.html'))) {
+                    link.classList.add('nav-link-active');
+                } else {
+                    link.classList.remove('nav-link-active');
+                }
+            });
+        }
+
+        markCurrentPage();
+
+        // Reveal on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+    </script>
+</body>
+</html>

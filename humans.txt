@@ -1,0 +1,55 @@
+/* TEAM */
+
+Site: 7 Ámbitos de la Transformación Digital
+Contact: info@tudominio.com
+Location: Madrid, España
+
+/* THANKS */
+
+Claude AI - https://claude.ai
+Tailwind CSS - https://tailwindcss.com
+Google Fonts (Inter) - https://fonts.google.com
+Heroicons - https://heroicons.com
+
+/* SITE */
+
+Last update: 2024/12/07
+Language: Spanish / Español
+Doctype: HTML5
+IDE: Claude Code
+Standards: HTML5, CSS3, JavaScript ES6+
+Components: Tailwind CSS, Google Fonts
+Software: Claude AI (Anthropic)
+
+/* DESCRIPTION */
+
+Esta web presenta los 7 ámbitos fundamentales de la transformación digital:
+1. Estrategia y Liderazgo
+2. Cultura y Personas
+3. Procesos y Operaciones
+4. Tecnología e Infraestructura
+5. Datos y Analytics
+6. Experiencia de Cliente
+7. Innovación y Ecosistema
+
+Una guía completa para organizaciones que buscan liderar en la era digital.
+
+/* FEATURES */
+
+- Diseño responsive (mobile-first)
+- Tema oscuro con efectos glassmorphism
+- Animaciones suaves y modernas
+- SEO optimizado
+- GDPR compliant (cookies, privacidad)
+- PWA ready (manifest.json)
+- Performance optimizado
+
+/* CREATED WITH */
+
+Este sitio web fue creado utilizando Claude AI de Anthropic,
+demostrando las capacidades de la inteligencia artificial
+para el desarrollo web moderno y profesional.
+
+"La transformación digital no es solo tecnología,
+es un cambio profundo en la cultura, los procesos
+y la estrategia de una organización."

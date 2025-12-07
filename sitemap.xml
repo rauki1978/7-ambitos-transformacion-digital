@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+
+    <!-- Página Principal -->
+    <url>
+        <loc>https://tudominio.com/</loc>
+        <lastmod>2024-12-07</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+    </url>
+
+    <!-- Ámbito 1: Estrategia y Liderazgo -->
+    <url>
+        <loc>https://tudominio.com/ambito-1-estrategia.html</loc>
+        <lastmod>2024-12-07</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- Ámbito 2: Cultura y Personas -->
+    <url>
+        <loc>https://tudominio.com/ambito-2-cultura.html</loc>
+        <lastmod>2024-12-07</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- Ámbito 3: Procesos y Operaciones -->
+    <url>
+        <loc>https://tudominio.com/ambito-3-procesos.html</loc>
+        <lastmod>2024-12-07</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- Ámbito 4: Tecnología e Infraestructura -->
+    <url>
+        <loc>https://tudominio.com/ambito-4-tecnologia.html</loc>
+        <lastmod>2024-12-07</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- Ámbito 5: Datos y Analytics -->
+    <url>
+        <loc>https://tudominio.com/ambito-5-datos.html</loc>
+        <lastmod>2024-12-07</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- Ámbito 6: Experiencia de Cliente -->
+    <url>
+        <loc>https://tudominio.com/ambito-6-cliente.html</loc>
+        <lastmod>2024-12-07</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- Ámbito 7: Innovación y Ecosistema -->
+    <url>
+        <loc>https://tudominio.com/ambito-7-innovacion.html</loc>
+        <lastmod>2024-12-07</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- Contacto -->
+    <url>
+        <loc>https://tudominio.com/contacto.html</loc>
+        <lastmod>2024-12-07</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
+    <!-- Aviso Legal -->
+    <url>
+        <loc>https://tudominio.com/aviso-legal.html</loc>
+        <lastmod>2024-12-07</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.3</priority>
+    </url>
+
+    <!-- Política de Privacidad -->
+    <url>
+        <loc>https://tudominio.com/politica-privacidad.html</loc>
+        <lastmod>2024-12-07</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.3</priority>
+    </url>
+
+    <!-- Política de Cookies -->
+    <url>
+        <loc>https://tudominio.com/politica-cookies.html</loc>
+        <lastmod>2024-12-07</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.3</priority>
+    </url>
+
+</urlset>

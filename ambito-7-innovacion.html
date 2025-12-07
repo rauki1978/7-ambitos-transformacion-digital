@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ámbito 07: Innovación y Ecosistema - La innovación continua es clave para mantenerse relevante. Descubre cómo crear nuevos modelos de negocio y productos diferenciadores en un mundo en constante cambio.">
+    <title>Ámbito 07: Innovación | Transformación Digital</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💡</text></svg>">
+    <link rel="icon" type="image/png" sizes="16x16" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💡</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: linear-gradient(135deg, #0a0a0a 0%, #1a150a 50%, #0a0a0a 100%); color: #ffffff; overflow-x: hidden; }
+        .animated-gradient { background: linear-gradient(-45deg, #0a0a0a, #1a150a, #1a0f0a, #0a0a0a); background-size: 400% 400%; animation: gradientShift 15s ease infinite; }
+        @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .glass-strong { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border: 1px solid rgba(255, 255, 255, 0.15); }
+        .gradient-text { background: linear-gradient(135deg, #fbbf24 0%, #ff6b35 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .box-glow { box-shadow: 0 0 30px rgba(251, 191, 36, 0.3), 0 0 60px rgba(251, 191, 36, 0.1); }
+        .floating-shape { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.3; animation: float 20s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(30px, -30px); } }
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .neon-line { height: 2px; background: linear-gradient(90deg, transparent, #fbbf24, #ff6b35, transparent); }
+        .card-hover { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .card-hover:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 60px rgba(251, 191, 36, 0.3); }
+        .watermark { position: absolute; font-size: 25rem; font-weight: 900; opacity: 0.02; z-index: 0; user-select: none; line-height: 1; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #fbbf24, #ff6b35); border-radius: 4px; }
+        .rocket { animation: rocketLaunch 3s ease-in-out infinite; }
+        @keyframes rocketLaunch { 0%, 100% { transform: translateY(0) rotate(-45deg); } 50% { transform: translateY(-20px) rotate(-45deg); } }
+        .bulb-glow { animation: bulbGlow 2s ease-in-out infinite; }
+        @keyframes bulbGlow { 0%, 100% { filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.5)); } 50% { filter: drop-shadow(0 0 30px rgba(251, 191, 36, 1)); } }
+        .spark { animation: spark 1.5s ease-in-out infinite; }
+        @keyframes spark { 0%, 100% { opacity: 0; transform: scale(0); } 50% { opacity: 1; transform: scale(1); } }
+        .orbit { animation: orbit 10s linear infinite; transform-origin: center; }
+        @keyframes orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* ==================== NAVIGATION STYLES ==================== */
+
+        /* Nav link active state */
+        .nav-link-active {
+            color: #00d4ff !important;
+            position: relative;
+        }
+        .nav-link-active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #ff00ff);
+            border-radius: 2px;
+        }
+
+        /* Dropdown */
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.25s ease;
+        }
+        .dropdown:hover .dropdown-menu,
+        .dropdown.active .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Hamburger animation */
+        .hamburger-line {
+            transition: all 0.3s ease;
+        }
+        .hamburger.active .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* Mobile menu overlay */
+        .mobile-menu-overlay {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Mobile menu panel */
+        .mobile-menu-panel {
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mobile-menu-overlay.active .mobile-menu-panel {
+            transform: translateX(0);
+        }
+
+        /* Mobile menu items stagger animation */
+        .mobile-menu-item {
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.3s ease;
+        }
+        .mobile-menu-overlay.active .mobile-menu-item {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .mobile-menu-overlay.active .mobile-menu-item:nth-child(1) { transition-delay: 0.05s; }
+        .mobile-menu-overlay.active .mobile-menu-item:nth-child(2) { transition-delay: 0.1s; }
+        .mobile-menu-overlay.active .mobile-menu-item:nth-child(3) { transition-delay: 0.15s; }
+        .mobile-menu-overlay.active .mobile-menu-item:nth-child(4) { transition-delay: 0.2s; }
+        .mobile-menu-overlay.active .mobile-menu-item:nth-child(5) { transition-delay: 0.25s; }
+        .mobile-menu-overlay.active .mobile-menu-item:nth-child(6) { transition-delay: 0.3s; }
+        .mobile-menu-overlay.active .mobile-menu-item:nth-child(7) { transition-delay: 0.35s; }
+        .mobile-menu-overlay.active .mobile-menu-item:nth-child(8) { transition-delay: 0.4s; }
+        .mobile-menu-overlay.active .mobile-menu-item:nth-child(9) { transition-delay: 0.45s; }
+        .mobile-menu-overlay.active .mobile-menu-item:nth-child(10) { transition-delay: 0.5s; }
+
+        /* Ámbito colors */
+        .ambito-color-1 { color: #00d4ff; }
+        .ambito-color-2 { color: #ff00ff; }
+        .ambito-color-3 { color: #00ff88; }
+        .ambito-color-4 { color: #0096ff; }
+        .ambito-color-5 { color: #a855f7; }
+        .ambito-color-6 { color: #f87171; }
+        .ambito-color-7 { color: #fbbf24; }
+
+        .ambito-hover-1:hover { background: rgba(0, 212, 255, 0.1); border-color: rgba(0, 212, 255, 0.3); }
+        .ambito-hover-2:hover { background: rgba(255, 0, 255, 0.1); border-color: rgba(255, 0, 255, 0.3); }
+        .ambito-hover-3:hover { background: rgba(0, 255, 136, 0.1); border-color: rgba(0, 255, 136, 0.3); }
+        .ambito-hover-4:hover { background: rgba(0, 150, 255, 0.1); border-color: rgba(0, 150, 255, 0.3); }
+        .ambito-hover-5:hover { background: rgba(168, 85, 247, 0.1); border-color: rgba(168, 85, 247, 0.3); }
+        .ambito-hover-6:hover { background: rgba(248, 113, 113, 0.1); border-color: rgba(248, 113, 113, 0.3); }
+        .ambito-hover-7:hover { background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.3); }
+
+        /* Back to top button */
+        .back-to-top {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Body scroll lock */
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        /* Focus styles for accessibility */
+        .focus-ring:focus {
+            outline: 2px solid #00d4ff;
+            outline-offset: 2px;
+        }
+        .focus-ring:focus:not(:focus-visible) {
+            outline: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass" role="navigation" aria-label="Navegación principal">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="index.html" class="flex-shrink-0 focus-ring rounded-lg" aria-label="Inicio - 7 Ámbitos">
+                    <img src="logo.png" alt="7 Ámbitos" class="h-10 md:h-12 w-auto">
+                </a>
+
+                <!-- Desktop Navigation (lg+) -->
+                <div class="hidden lg:flex items-center gap-1">
+                    <a href="index.html" class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-cyan-400 transition-colors rounded-lg focus-ring">
+                        Inicio
+                    </a>
+
+                    <!-- Dropdown Ámbitos -->
+                    <div class="dropdown relative">
+                        <button class="flex items-center gap-1 px-4 py-2 text-sm font-medium text-gray-300 hover:text-cyan-400 transition-colors rounded-lg focus-ring"
+                                aria-expanded="false"
+                                aria-haspopup="true"
+                                id="dropdown-btn">
+                            Ámbitos
+                            <svg class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+
+                        <!-- Dropdown Menu -->
+                        <div class="dropdown-menu absolute top-full left-0 mt-2 w-80 glass-strong rounded-2xl p-4 shadow-2xl" role="menu">
+                            <div class="grid grid-cols-1 gap-1">
+                                <a href="ambito-1-estrategia.html" class="flex items-center gap-3 p-3 rounded-xl border border-transparent transition-all ambito-hover-1 focus-ring" role="menuitem">
+                                    <span class="text-lg font-bold ambito-color-1">01</span>
+                                    <span class="text-gray-300 hover:text-white">Estrategia y Liderazgo</span>
+                                </a>
+                                <a href="ambito-2-cultura.html" class="flex items-center gap-3 p-3 rounded-xl border border-transparent transition-all ambito-hover-2 focus-ring" role="menuitem">
+                                    <span class="text-lg font-bold ambito-color-2">02</span>
+                                    <span class="text-gray-300 hover:text-white">Cultura y Personas</span>
+                                </a>
+                                <a href="ambito-3-procesos.html" class="flex items-center gap-3 p-3 rounded-xl border border-transparent transition-all ambito-hover-3 focus-ring" role="menuitem">
+                                    <span class="text-lg font-bold ambito-color-3">03</span>
+                                    <span class="text-gray-300 hover:text-white">Procesos y Operaciones</span>
+                                </a>
+                                <a href="ambito-4-tecnologia.html" class="flex items-center gap-3 p-3 rounded-xl border border-transparent transition-all ambito-hover-4 focus-ring" role="menuitem">
+                                    <span class="text-lg font-bold ambito-color-4">04</span>
+                                    <span class="text-gray-300 hover:text-white">Tecnología e Infraestructura</span>
+                                </a>
+                                <a href="ambito-5-datos.html" class="flex items-center gap-3 p-3 rounded-xl border border-transparent transition-all ambito-hover-5 focus-ring" role="menuitem">
+                                    <span class="text-lg font-bold ambito-color-5">05</span>
+                                    <span class="text-gray-300 hover:text-white">Datos y Analytics</span>
+                                </a>
+                                <a href="ambito-6-cliente.html" class="flex items-center gap-3 p-3 rounded-xl border border-transparent transition-all ambito-hover-6 focus-ring" role="menuitem">
+                                    <span class="text-lg font-bold ambito-color-6">06</span>
+                                    <span class="text-gray-300 hover:text-white">Experiencia de Cliente</span>
+                                </a>
+                                <a href="ambito-7-innovacion.html" class="flex items-center gap-3 p-3 rounded-xl border border-transparent transition-all ambito-hover-7 focus-ring" role="menuitem">
+                                    <span class="text-lg font-bold ambito-color-7">07</span>
+                                    <span class="text-gray-300 hover:text-white">Innovación y Ecosistema</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#roadmap" class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-cyan-400 transition-colors rounded-lg focus-ring">
+                        Roadmap
+                    </a>
+
+                    <a href="contacto.html" class="ml-2 px-6 py-2 text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full hover:shadow-lg hover:shadow-cyan-500/25 transition-all focus-ring">
+                        Contacto
+                    </a>
+                </div>
+
+                <!-- Tablet Navigation (md-lg) -->
+                <div class="hidden md:flex lg:hidden items-center gap-2">
+                    <a href="index.html" class="px-3 py-2 text-sm font-medium text-gray-300 hover:text-cyan-400 transition-colors rounded-lg focus-ring">
+                        Inicio
+                    </a>
+
+                    <!-- Dropdown Ámbitos Tablet -->
+                    <div class="dropdown relative">
+                        <button class="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-300 hover:text-cyan-400 transition-colors rounded-lg focus-ring">
+                            Ámbitos
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="dropdown-menu absolute top-full right-0 mt-2 w-72 glass-strong rounded-2xl p-3 shadow-2xl">
+                            <div class="grid grid-cols-1 gap-1">
+                                <a href="ambito-1-estrategia.html" class="flex items-center gap-2 p-2 rounded-lg text-sm ambito-hover-1"><span class="font-bold ambito-color-1">01</span><span class="text-gray-300">Estrategia</span></a>
+                                <a href="ambito-2-cultura.html" class="flex items-center gap-2 p-2 rounded-lg text-sm ambito-hover-2"><span class="font-bold ambito-color-2">02</span><span class="text-gray-300">Cultura</span></a>
+                                <a href="ambito-3-procesos.html" class="flex items-center gap-2 p-2 rounded-lg text-sm ambito-hover-3"><span class="font-bold ambito-color-3">03</span><span class="text-gray-300">Procesos</span></a>
+                                <a href="ambito-4-tecnologia.html" class="flex items-center gap-2 p-2 rounded-lg text-sm ambito-hover-4"><span class="font-bold ambito-color-4">04</span><span class="text-gray-300">Tecnología</span></a>
+                                <a href="ambito-5-datos.html" class="flex items-center gap-2 p-2 rounded-lg text-sm ambito-hover-5"><span class="font-bold ambito-color-5">05</span><span class="text-gray-300">Datos</span></a>
+                                <a href="ambito-6-cliente.html" class="flex items-center gap-2 p-2 rounded-lg text-sm ambito-hover-6"><span class="font-bold ambito-color-6">06</span><span class="text-gray-300">Cliente</span></a>
+                                <a href="ambito-7-innovacion.html" class="flex items-center gap-2 p-2 rounded-lg text-sm ambito-hover-7"><span class="font-bold ambito-color-7">07</span><span class="text-gray-300">Innovación</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hamburger Button (mobile & tablet) -->
+                <button class="hamburger md:hidden lg:hidden flex flex-col justify-center items-center w-10 h-10 rounded-lg focus-ring"
+                        aria-label="Abrir menú de navegación"
+                        aria-expanded="false"
+                        aria-controls="mobile-menu"
+                        id="hamburger-btn">
+                    <span class="hamburger-line w-6 h-0.5 bg-white mb-1.5 rounded-full"></span>
+                    <span class="hamburger-line w-6 h-0.5 bg-white mb-1.5 rounded-full"></span>
+                    <span class="hamburger-line w-6 h-0.5 bg-white rounded-full"></span>
+                </button>
+
+                <!-- Hamburger for tablet (shows only on md) -->
+                <button class="hamburger hidden md:flex lg:hidden flex-col justify-center items-center w-10 h-10 rounded-lg focus-ring"
+                        aria-label="Abrir menú completo"
+                        aria-expanded="false"
+                        id="hamburger-btn-tablet">
+                    <span class="hamburger-line w-6 h-0.5 bg-white mb-1.5 rounded-full"></span>
+                    <span class="hamburger-line w-6 h-0.5 bg-white mb-1.5 rounded-full"></span>
+                    <span class="hamburger-line w-6 h-0.5 bg-white rounded-full"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== MOBILE MENU OVERLAY ==================== -->
+    <div class="mobile-menu-overlay fixed inset-0 z-[60]" id="mobile-menu" aria-hidden="true">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="mobile-menu-backdrop"></div>
+
+        <!-- Menu Panel -->
+        <div class="mobile-menu-panel absolute right-0 top-0 h-full w-full max-w-sm bg-gradient-to-b from-[#0a0a1a] to-[#0c1929] border-l border-white/10 overflow-y-auto">
+            <!-- Close Button -->
+            <div class="flex justify-end p-4">
+                <button class="w-10 h-10 flex items-center justify-center rounded-full glass hover:bg-white/10 transition-colors focus-ring"
+                        aria-label="Cerrar menú"
+                        id="close-menu-btn">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Menu Content -->
+            <div class="px-6 pb-8">
+                <!-- Main Link -->
+                <a href="index.html" class="mobile-menu-item flex items-center gap-3 p-4 text-lg font-medium text-cyan-400 rounded-xl hover:bg-white/5 transition-colors focus-ring">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    Inicio
+                </a>
+
+                <!-- Divider -->
+                <div class="mobile-menu-item my-4 border-t border-white/10"></div>
+
+                <!-- Section Title -->
+                <p class="mobile-menu-item px-4 mb-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Los 7 Ámbitos</p>
+
+                <!-- Ámbitos Links -->
+                <div class="space-y-1">
+                    <a href="ambito-1-estrategia.html" class="mobile-menu-item flex items-center gap-4 p-4 rounded-xl border border-transparent transition-all ambito-hover-1 focus-ring min-h-[56px]">
+                        <span class="text-xl font-bold ambito-color-1 w-8">01</span>
+                        <span class="text-gray-300">Estrategia y Liderazgo</span>
+                    </a>
+                    <a href="ambito-2-cultura.html" class="mobile-menu-item flex items-center gap-4 p-4 rounded-xl border border-transparent transition-all ambito-hover-2 focus-ring min-h-[56px]">
+                        <span class="text-xl font-bold ambito-color-2 w-8">02</span>
+                        <span class="text-gray-300">Cultura y Personas</span>
+                    </a>
+                    <a href="ambito-3-procesos.html" class="mobile-menu-item flex items-center gap-4 p-4 rounded-xl border border-transparent transition-all ambito-hover-3 focus-ring min-h-[56px]">
+                        <span class="text-xl font-bold ambito-color-3 w-8">03</span>
+                        <span class="text-gray-300">Procesos y Operaciones</span>
+                    </a>
+                    <a href="ambito-4-tecnologia.html" class="mobile-menu-item flex items-center gap-4 p-4 rounded-xl border border-transparent transition-all ambito-hover-4 focus-ring min-h-[56px]">
+                        <span class="text-xl font-bold ambito-color-4 w-8">04</span>
+                        <span class="text-gray-300">Tecnología e Infraestructura</span>
+                    </a>
+                    <a href="ambito-5-datos.html" class="mobile-menu-item flex items-center gap-4 p-4 rounded-xl border border-transparent transition-all ambito-hover-5 focus-ring min-h-[56px]">
+                        <span class="text-xl font-bold ambito-color-5 w-8">05</span>
+                        <span class="text-gray-300">Datos y Analytics</span>
+                    </a>
+                    <a href="ambito-6-cliente.html" class="mobile-menu-item flex items-center gap-4 p-4 rounded-xl border border-transparent transition-all ambito-hover-6 focus-ring min-h-[56px]">
+                        <span class="text-xl font-bold ambito-color-6 w-8">06</span>
+                        <span class="text-gray-300">Experiencia de Cliente</span>
+                    </a>
+                    <a href="ambito-7-innovacion.html" class="mobile-menu-item flex items-center gap-4 p-4 rounded-xl border border-transparent transition-all ambito-hover-7 focus-ring min-h-[56px]">
+                        <span class="text-xl font-bold ambito-color-7 w-8">07</span>
+                        <span class="text-gray-300">Innovación y Ecosistema</span>
+                    </a>
+                </div>
+
+                <!-- Divider -->
+                <div class="mobile-menu-item my-6 border-t border-white/10"></div>
+
+                <!-- Contact Button -->
+                <a href="contacto.html" class="mobile-menu-item block w-full py-4 text-center text-lg font-semibold text-white bg-gradient-to-r from-cyan-500 to-purple-600 rounded-xl hover:shadow-lg hover:shadow-cyan-500/25 transition-all focus-ring">
+                    Contacto
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== BACK TO TOP BUTTON ==================== -->
+    <button class="back-to-top fixed bottom-6 right-6 z-50 w-12 h-12 flex items-center justify-center glass rounded-full hover:bg-white/10 transition-all focus-ring group"
+            aria-label="Volver arriba"
+            id="back-to-top">
+        <svg class="w-5 h-5 text-cyan-400 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+        </svg>
+    </button>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden animated-gradient">
+        <div class="floating-shape w-[500px] h-[500px] bg-gradient-to-r from-yellow-500 to-orange-500 top-10 left-10"></div>
+        <div class="floating-shape w-[400px] h-[400px] bg-gradient-to-r from-amber-500 to-yellow-500 bottom-20 right-10" style="animation-delay: -7s;"></div>
+
+        <span class="watermark gradient-text top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">07</span>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <div class="mb-6">
+                <span class="inline-block px-4 py-2 rounded-full glass text-yellow-400 text-sm font-semibold mb-4">ÁMBITO 07</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-6 gradient-text leading-tight">
+                Innovación
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                La innovación continua es la clave para mantenerse relevante. Crear nuevos modelos de negocio, productos y servicios diferenciadores en un mundo en constante cambio.
+            </p>
+            <div class="flex justify-center gap-8 text-center flex-wrap">
+                <div class="glass rounded-xl p-6">
+                    <p class="text-4xl font-black text-yellow-400">52%</p>
+                    <p class="text-gray-400 text-sm">de Fortune 500 de 2000 ya no existe</p>
+                </div>
+                <div class="glass rounded-xl p-6">
+                    <p class="text-4xl font-black text-orange-400">12 años</p>
+                    <p class="text-gray-400 text-sm">vida media de empresa S&P 500 (era 67)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="py-24 px-4 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <h2 class="text-4xl md:text-5xl font-black mb-6 gradient-text">Innovar o morir</h2>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                        En la era digital, la disrupción puede venir de cualquier parte. Las empresas que no innovan constantemente están condenadas a ser <strong class="text-yellow-400">superadas por competidores</strong> más ágiles y creativos.
+                    </p>
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        La innovación no es solo tecnología. Es encontrar nuevas formas de crear valor para clientes, optimizar operaciones y generar nuevas fuentes de ingresos.
+                    </p>
+                </div>
+                <div class="reveal glass-strong rounded-3xl p-8 box-glow">
+                    <div class="text-center relative">
+                        <svg class="w-48 h-48 mx-auto bulb-glow" viewBox="0 0 100 100" fill="none">
+                            <!-- Bombilla -->
+                            <circle cx="50" cy="40" r="25" stroke="#fbbf24" stroke-width="3" fill="rgba(251,191,36,0.1)"/>
+                            <path d="M38 60 L38 70 Q38 75 50 75 Q62 75 62 70 L62 60" stroke="#fbbf24" stroke-width="3" fill="none"/>
+                            <line x1="42" y1="80" x2="58" y2="80" stroke="#fbbf24" stroke-width="2"/>
+                            <line x1="44" y1="85" x2="56" y2="85" stroke="#fbbf24" stroke-width="2"/>
+                            <!-- Rayos -->
+                            <path d="M50 10 L50 5" stroke="#ff6b35" stroke-width="2" stroke-linecap="round" class="spark"/>
+                            <path d="M75 40 L80 40" stroke="#ff6b35" stroke-width="2" stroke-linecap="round" class="spark" style="animation-delay: 0.3s;"/>
+                            <path d="M25 40 L20 40" stroke="#ff6b35" stroke-width="2" stroke-linecap="round" class="spark" style="animation-delay: 0.6s;"/>
+                            <path d="M70 20 L75 15" stroke="#ff6b35" stroke-width="2" stroke-linecap="round" class="spark" style="animation-delay: 0.9s;"/>
+                            <path d="M30 20 L25 15" stroke="#ff6b35" stroke-width="2" stroke-linecap="round" class="spark" style="animation-delay: 1.2s;"/>
+                        </svg>
+                        <p class="text-gray-400 mt-6">Las ideas brillantes transforman industrias</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="neon-line mx-auto max-w-4xl"></div>
+
+    <!-- Types of Innovation -->
+    <section class="py-24 px-4 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 gradient-text">Tipos de Innovación</h2>
+                <p class="text-xl text-gray-400">Diferentes formas de crear valor nuevo</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card-hover glass rounded-2xl p-6 reveal border-t-4 border-yellow-500">
+                    <div class="text-4xl mb-4">🔧</div>
+                    <h4 class="text-lg font-bold text-yellow-400 mb-2">Incremental</h4>
+                    <p class="text-gray-400 text-sm mb-4">Mejoras graduales sobre productos o procesos existentes.</p>
+                    <div class="glass rounded-lg p-3">
+                        <p class="text-gray-500 text-xs">Ejemplo: Nueva versión de iPhone</p>
+                    </div>
+                </div>
+
+                <div class="card-hover glass rounded-2xl p-6 reveal border-t-4 border-orange-500" style="animation-delay: 0.1s;">
+                    <div class="text-4xl mb-4">🎯</div>
+                    <h4 class="text-lg font-bold text-orange-400 mb-2">Adyacente</h4>
+                    <p class="text-gray-400 text-sm mb-4">Expandir a nuevos mercados o segmentos relacionados.</p>
+                    <div class="glass rounded-lg p-3">
+                        <p class="text-gray-500 text-xs">Ejemplo: Amazon → AWS</p>
+                    </div>
+                </div>
+
+                <div class="card-hover glass rounded-2xl p-6 reveal border-t-4 border-amber-500" style="animation-delay: 0.2s;">
+                    <div class="text-4xl mb-4">🚀</div>
+                    <h4 class="text-lg font-bold text-amber-400 mb-2">Disruptiva</h4>
+                    <p class="text-gray-400 text-sm mb-4">Transformar completamente un mercado o industria.</p>
+                    <div class="glass rounded-lg p-3">
+                        <p class="text-gray-500 text-xs">Ejemplo: Netflix vs Blockbuster</p>
+                    </div>
+                </div>
+
+                <div class="card-hover glass-strong rounded-2xl p-6 reveal border-t-4 border-red-500 box-glow" style="animation-delay: 0.3s;">
+                    <div class="text-4xl mb-4">💡</div>
+                    <h4 class="text-lg font-bold text-red-400 mb-2">Radical</h4>
+                    <p class="text-gray-400 text-sm mb-4">Crear mercados completamente nuevos que no existían.</p>
+                    <div class="glass rounded-lg p-3">
+                        <p class="text-gray-500 text-xs">Ejemplo: iPhone creó smartphones</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass rounded-2xl p-6 mt-8 reveal">
+                <p class="text-center text-gray-300">
+                    <strong class="text-yellow-400">💡 Balance ideal:</strong> 70% incremental + 20% adyacente + 10% disruptiva/radical
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="neon-line mx-auto max-w-4xl"></div>
+
+    <!-- Innovation Methodologies -->
+    <section class="py-24 px-4 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 gradient-text">Metodologías de Innovación</h2>
+                <p class="text-xl text-gray-400">Frameworks para sistematizar la innovación</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover glass rounded-2xl p-8 reveal">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-yellow-500 to-yellow-600 flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-yellow-400 mb-3">Design Thinking</h3>
+                    <p class="text-gray-400 mb-4">Metodología centrada en el usuario para resolver problemas de forma creativa.</p>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400 text-xs">1</span>
+                            <span class="text-gray-500 text-sm">Empatizar</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400 text-xs">2</span>
+                            <span class="text-gray-500 text-sm">Definir</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400 text-xs">3</span>
+                            <span class="text-gray-500 text-sm">Idear</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400 text-xs">4</span>
+                            <span class="text-gray-500 text-sm">Prototipar</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400 text-xs">5</span>
+                            <span class="text-gray-500 text-sm">Testear</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-hover glass rounded-2xl p-8 reveal" style="animation-delay: 0.1s;">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-orange-500 to-orange-600 flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-orange-400 mb-3">Lean Startup</h3>
+                    <p class="text-gray-400 mb-4">Validar ideas de negocio rápidamente con mínima inversión.</p>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400 text-xs">1</span>
+                            <span class="text-gray-500 text-sm">Build (MVP)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400 text-xs">2</span>
+                            <span class="text-gray-500 text-sm">Measure</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400 text-xs">3</span>
+                            <span class="text-gray-500 text-sm">Learn</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-gray-500 text-sm mt-2">→ Pivot or Persevere</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-hover glass rounded-2xl p-8 reveal" style="animation-delay: 0.2s;">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-amber-400 mb-3">Agile / Scrum</h3>
+                    <p class="text-gray-400 mb-4">Desarrollo iterativo con entregas frecuentes y feedback continuo.</p>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-gray-500 text-sm">• Sprints de 2-4 semanas</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-gray-500 text-sm">• Daily standups</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-gray-500 text-sm">• Product Backlog</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-gray-500 text-sm">• Retrospectivas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="neon-line mx-auto max-w-4xl"></div>
+
+    <!-- Innovation Ecosystem -->
+    <section class="py-24 px-4 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 gradient-text">Ecosistema de Innovación</h2>
+                <p class="text-xl text-gray-400">Estructuras para fomentar la innovación continua</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass rounded-2xl p-8 reveal">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-r from-yellow-500 to-yellow-600 flex items-center justify-center">
+                            <span class="text-2xl">🧪</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-yellow-400">Innovation Lab</h3>
+                            <p class="text-gray-500 text-sm">Laboratorio interno de innovación</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-4">Espacio dedicado para experimentar con nuevas tecnologías e ideas sin las restricciones del día a día.</p>
+                    <ul class="text-gray-500 text-sm space-y-2">
+                        <li>• Equipo multidisciplinar dedicado</li>
+                        <li>• Presupuesto protegido</li>
+                        <li>• KPIs de experimentación</li>
+                        <li>• Cultura de "fail fast"</li>
+                    </ul>
+                </div>
+
+                <div class="glass rounded-2xl p-8 reveal" style="animation-delay: 0.1s;">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 flex items-center justify-center">
+                            <span class="text-2xl">🚀</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-orange-400">Corporate Venture</h3>
+                            <p class="text-gray-500 text-sm">Inversión en startups</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-4">Invertir en startups que complementen o disrumpan tu industria para acceder a innovación externa.</p>
+                    <ul class="text-gray-500 text-sm space-y-2">
+                        <li>• Acceso a tecnología emergente</li>
+                        <li>• Deal flow de startups</li>
+                        <li>• Opcionalidad estratégica</li>
+                        <li>• Acuerdos de colaboración</li>
+                    </ul>
+                </div>
+
+                <div class="glass rounded-2xl p-8 reveal" style="animation-delay: 0.2s;">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 flex items-center justify-center">
+                            <span class="text-2xl">🏢</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-amber-400">Aceleradora Interna</h3>
+                            <p class="text-gray-500 text-sm">Incubar ideas de empleados</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-4">Programa para que empleados presenten y desarrollen ideas de negocio con apoyo de la empresa.</p>
+                    <ul class="text-gray-500 text-sm space-y-2">
+                        <li>• Concursos de ideas</li>
+                        <li>• Mentoring ejecutivo</li>
+                        <li>• Tiempo dedicado (20%)</li>
+                        <li>• Equity o bonus por éxito</li>
+                    </ul>
+                </div>
+
+                <div class="glass rounded-2xl p-8 reveal" style="animation-delay: 0.3s;">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-r from-red-500 to-red-600 flex items-center justify-center">
+                            <span class="text-2xl">🤝</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-red-400">Open Innovation</h3>
+                            <p class="text-gray-500 text-sm">Colaboración externa</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-4">Colaborar con universidades, centros de investigación, partners y la comunidad para co-crear soluciones.</p>
+                    <ul class="text-gray-500 text-sm space-y-2">
+                        <li>• Hackathons públicos</li>
+                        <li>• Partnerships académicos</li>
+                        <li>• APIs abiertas</li>
+                        <li>• Crowdsourcing de ideas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="neon-line mx-auto max-w-4xl"></div>
+
+    <!-- Emerging Technologies -->
+    <section class="py-24 px-4 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 gradient-text">Tecnologías Emergentes a Explorar</h2>
+                <p class="text-xl text-gray-400">El radar de innovación para 2024-2025</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <div class="glass rounded-xl p-6 hover:bg-white/10 transition-colors">
+                    <h4 class="font-bold text-yellow-400 mb-2">🤖 IA Generativa</h4>
+                    <p class="text-gray-500 text-sm">ChatGPT, Copilot, Midjourney... La IA que crea contenido está transformando todas las industrias.</p>
+                </div>
+                <div class="glass rounded-xl p-6 hover:bg-white/10 transition-colors">
+                    <h4 class="font-bold text-orange-400 mb-2">🥽 Realidad Extendida</h4>
+                    <p class="text-gray-500 text-sm">AR/VR/MR para formación, diseño, retail y nuevas experiencias inmersivas.</p>
+                </div>
+                <div class="glass rounded-xl p-6 hover:bg-white/10 transition-colors">
+                    <h4 class="font-bold text-amber-400 mb-2">🔗 Web3 & Blockchain</h4>
+                    <p class="text-gray-500 text-sm">Más allá del hype: supply chain, identidad digital, tokenización de activos.</p>
+                </div>
+                <div class="glass rounded-xl p-6 hover:bg-white/10 transition-colors">
+                    <h4 class="font-bold text-red-400 mb-2">⚡ Quantum Computing</h4>
+                    <p class="text-gray-500 text-sm">Optimización, criptografía, simulación molecular. Aún emergente pero con potencial disruptivo.</p>
+                </div>
+                <div class="glass rounded-xl p-6 hover:bg-white/10 transition-colors">
+                    <h4 class="font-bold text-rose-400 mb-2">🧬 Biotech & Healthtech</h4>
+                    <p class="text-gray-500 text-sm">Medicina personalizada, wearables de salud, longevidad.</p>
+                </div>
+                <div class="glass rounded-xl p-6 hover:bg-white/10 transition-colors">
+                    <h4 class="font-bold text-pink-400 mb-2">🌱 Greentech & Sustainability</h4>
+                    <p class="text-gray-500 text-sm">Energías renovables, economía circular, ESG tech.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="neon-line mx-auto max-w-4xl"></div>
+
+    <!-- KPIs de Innovación -->
+    <section class="py-24 px-4 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 gradient-text">KPIs de Innovación</h2>
+                <p class="text-xl text-gray-400">Cómo medir el éxito de la innovación</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 reveal">
+                <div class="glass rounded-xl p-6">
+                    <h4 class="font-bold text-white mb-4">📊 Métricas de Input</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">% Revenue en I+D</span>
+                            <span class="text-yellow-400">5-15%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Nº de experimentos/año</span>
+                            <span class="text-yellow-400">+50</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Ideas generadas</span>
+                            <span class="text-yellow-400">pipeline activo</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">% empleados en innovación</span>
+                            <span class="text-yellow-400">10%+</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-xl p-6">
+                    <h4 class="font-bold text-white mb-4">📈 Métricas de Output</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">% Revenue de nuevos productos</span>
+                            <span class="text-orange-400">30%+</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Time to market</span>
+                            <span class="text-orange-400">↓ reduciendo</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Patentes registradas</span>
+                            <span class="text-orange-400">creciente</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">ROI de proyectos de innovación</span>
+                            <span class="text-orange-400">> 3x</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-strong rounded-2xl p-8 mt-8 reveal box-glow">
+                <h4 class="text-xl font-bold gradient-text mb-4">💡 Regla de Oro</h4>
+                <p class="text-gray-300">La innovación es un juego de probabilidades. La mayoría de experimentos fallarán, y eso está bien. El éxito viene de <strong class="text-white">ejecutar muchos experimentos pequeños</strong> rápidamente, aprender de los fallos, y escalar los pocos que funcionan.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-24 px-4 relative" style="background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(255, 107, 53, 0.1) 100%);">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <span class="text-6xl rocket">🚀</span>
+            <h2 class="text-4xl md:text-5xl font-black mt-8 mb-6 gradient-text">
+                El Futuro Pertenece a los Innovadores
+            </h2>
+            <p class="text-xl text-gray-300 mb-8">
+                Has explorado los 7 ámbitos de la transformación digital. Ahora es momento de actuar.
+            </p>
+            <a href="index.html" class="inline-block px-8 py-4 rounded-full bg-gradient-to-r from-yellow-500 to-orange-500 text-white font-bold hover:scale-105 transition-transform">
+                Volver al Inicio
+            </a>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <section class="py-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex justify-between items-center">
+                <a href="ambito-6-cliente.html" class="glass rounded-xl px-6 py-4 hover:bg-white/10 transition-colors flex items-center gap-3">
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    <div>
+                        <p class="text-gray-500 text-sm">Anterior</p>
+                        <p class="text-gray-300 font-semibold">06 Experiencia de Cliente</p>
+                    </div>
+                </a>
+                <a href="index.html" class="glass rounded-xl px-6 py-4 hover:bg-white/10 transition-colors flex items-center gap-3">
+                    <div class="text-right">
+                        <p class="text-gray-500 text-sm">Siguiente</p>
+                        <p class="text-gray-300 font-semibold">Volver al Inicio</p>
+                    </div>
+                    <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">Los 7 Ámbitos de la Transformación Digital</p>
+                <div class="flex gap-6 text-xs text-gray-500">
+                    <a href="#" class="hover:text-amber-400 transition-colors">Aviso Legal</a>
+                    <a href="#" class="hover:text-amber-400 transition-colors">Política de Privacidad</a>
+                    <a href="#" class="hover:text-amber-400 transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Reveal on scroll
+        const reveals = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = 150;
+
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ==================== NAVIGATION JS ====================
+
+        // Elements
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const hamburgerBtnTablet = document.getElementById('hamburger-btn-tablet');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const backToTopBtn = document.getElementById('back-to-top');
+        const dropdownBtn = document.getElementById('dropdown-btn');
+
+        // Focus trap elements
+        let focusableElements = [];
+        let firstFocusable = null;
+        let lastFocusable = null;
+
+        // Open mobile menu
+        function openMobileMenu() {
+            mobileMenu.classList.add('active');
+            mobileMenu.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('menu-open');
+
+            // Update hamburger buttons
+            if (hamburgerBtn) hamburgerBtn.classList.add('active');
+            if (hamburgerBtnTablet) hamburgerBtnTablet.classList.add('active');
+
+            // Update aria-expanded
+            if (hamburgerBtn) hamburgerBtn.setAttribute('aria-expanded', 'true');
+            if (hamburgerBtnTablet) hamburgerBtnTablet.setAttribute('aria-expanded', 'true');
+
+            // Setup focus trap
+            setupFocusTrap();
+
+            // Focus close button
+            setTimeout(() => closeMenuBtn.focus(), 100);
+        }
+
+        // Close mobile menu
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+            mobileMenu.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('menu-open');
+
+            // Update hamburger buttons
+            if (hamburgerBtn) hamburgerBtn.classList.remove('active');
+            if (hamburgerBtnTablet) hamburgerBtnTablet.classList.remove('active');
+
+            // Update aria-expanded
+            if (hamburgerBtn) hamburgerBtn.setAttribute('aria-expanded', 'false');
+            if (hamburgerBtnTablet) hamburgerBtnTablet.setAttribute('aria-expanded', 'false');
+
+            // Return focus to hamburger
+            const activeHamburger = window.innerWidth < 768 ? hamburgerBtn : hamburgerBtnTablet;
+            if (activeHamburger) activeHamburger.focus();
+        }
+
+        // Setup focus trap
+        function setupFocusTrap() {
+            focusableElements = mobileMenu.querySelectorAll(
+                'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+            );
+            firstFocusable = focusableElements[0];
+            lastFocusable = focusableElements[focusableElements.length - 1];
+        }
+
+        // Handle focus trap
+        function handleFocusTrap(e) {
+            if (!mobileMenu.classList.contains('active')) return;
+
+            if (e.key === 'Tab') {
+                if (e.shiftKey) {
+                    if (document.activeElement === firstFocusable) {
+                        e.preventDefault();
+                        lastFocusable.focus();
+                    }
+                } else {
+                    if (document.activeElement === lastFocusable) {
+                        e.preventDefault();
+                        firstFocusable.focus();
+                    }
+                }
+            }
+        }
+
+        // Event listeners for hamburger buttons
+        if (hamburgerBtn) {
+            hamburgerBtn.addEventListener('click', openMobileMenu);
+        }
+        if (hamburgerBtnTablet) {
+            hamburgerBtnTablet.addEventListener('click', openMobileMenu);
+        }
+
+        // Close button
+        if (closeMenuBtn) {
+            closeMenuBtn.addEventListener('click', closeMobileMenu);
+        }
+
+        // Close on backdrop click
+        if (mobileMenuBackdrop) {
+            mobileMenuBackdrop.addEventListener('click', closeMobileMenu);
+        }
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                closeMobileMenu();
+            }
+            handleFocusTrap(e);
+        });
+
+        // Close menu when clicking a link inside
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                closeMobileMenu();
+            });
+        });
+
+        // Back to top button visibility
+        function handleBackToTop() {
+            if (window.scrollY > 400) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        }
+
+        window.addEventListener('scroll', handleBackToTop);
+        handleBackToTop(); // Initial check
+
+        // Back to top click handler
+        if (backToTopBtn) {
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // Dropdown keyboard accessibility
+        if (dropdownBtn) {
+            const dropdown = dropdownBtn.closest('.dropdown');
+            const dropdownMenu = dropdown.querySelector('.dropdown-menu');
+
+            dropdownBtn.addEventListener('click', () => {
+                const isExpanded = dropdown.classList.toggle('active');
+                dropdownBtn.setAttribute('aria-expanded', isExpanded);
+            });
+
+            // Close dropdown on click outside
+            document.addEventListener('click', (e) => {
+                if (!dropdown.contains(e.target)) {
+                    dropdown.classList.remove('active');
+                    dropdownBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Close dropdown on Escape
+            dropdown.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    dropdown.classList.remove('active');
+                    dropdownBtn.setAttribute('aria-expanded', 'false');
+                    dropdownBtn.focus();
+                }
+            });
+        }
+    </script>
+</body>
+</html>

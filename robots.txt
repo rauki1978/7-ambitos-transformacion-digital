@@ -1,0 +1,36 @@
+# Robots.txt para 7 Ámbitos de la Transformación Digital
+# https://tudominio.com/robots.txt
+
+# Permitir todos los robots
+User-agent: *
+Allow: /
+
+# Bloquear páginas de error
+Disallow: /404.html
+Disallow: /500.html
+
+# Bloquear archivos de configuración
+Disallow: /.htaccess
+Disallow: /README.md
+
+# Sitemap
+Sitemap: https://tudominio.com/sitemap.xml
+
+# Crawl-delay (opcional, algunos bots lo respetan)
+Crawl-delay: 1
+
+# Reglas específicas para Google
+User-agent: Googlebot
+Allow: /
+Disallow: /404.html
+Disallow: /500.html
+
+# Reglas específicas para Bing
+User-agent: Bingbot
+Allow: /
+Disallow: /404.html
+Disallow: /500.html
+
+# Reglas para GPTBot (opcional - permite o bloquea IA)
+User-agent: GPTBot
+Allow: /
